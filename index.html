@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaudeWorks Studio — AI 驱动的智能外包团队</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0d;
+    --paper: #f5f2ed;
+    --cream: #ede9e2;
+    --accent: #c94a2a;
+    --accent-light: #f2e8e4;
+    --gold: #b5852a;
+    --muted: #7a7670;
+    --border: rgba(14,14,13,0.12);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 0.6rem 1.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 4rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,74,42,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 1rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-secondary {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--ink); border-color: var(--ink); }
+  .hero-right { position: relative; }
+  .hero-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .hero-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero-card-output {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: #c5c2bb;
+  }
+  .hero-card-output .highlight { color: #e8a87c; }
+  .hero-card-output .dim { color: #4a4845; }
+  .hero-card-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    background: var(--accent);
+    color: white;
+  }
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 1px;
+  }
+  .hero-stat {
+    background: var(--cream);
+    padding: 1.25rem 1.5rem;
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 4rem; }
+  .section-header { margin-bottom: 4rem; }
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .divider { border: none; border-top: 1px solid var(--border); }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--cream); }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--border); }
+  .step {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .step:last-child { border-right: none; }
+  .step:hover { background: var(--paper); }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--border);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .step-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── SERVICES ── */
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .service-card {
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .service-card:hover { border-color: var(--ink); transform: translateY(-3px); }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s;
+  }
+  .service-card:hover::after { height: 100%; }
+  .service-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .service-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .service-price {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .service-price span { color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+  .service-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .service-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    background: var(--cream);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ── COMPARISON ── */
+  .compare { background: var(--ink); color: var(--paper); }
+  .compare .section-eyebrow { color: #e8a87c; }
+  .compare .section-title { color: var(--paper); }
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 3rem; }
+  .compare-table th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+  }
+  .compare-table th:not(:first-child) { text-align: center; }
+  .compare-table td {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .compare-table td:not(:first-child) { text-align: center; }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .check { color: #7dd4a8; font-size: 1.1rem; }
+  .cross { color: rgba(255,255,255,0.2); font-size: 1rem; }
+  .col-us { background: rgba(201,74,42,0.15); }
+  .col-us td { color: #f5f2ed !important; }
+  th.col-us-head { color: #e8a87c !important; }
+
+  /* ── TESTIMONIAL ── */
+  .testimonials { background: var(--cream); }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .testimonial {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+  .testimonial-text {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testimonial-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .testimonial-name { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+  .testimonial-role { font-size: 0.75rem; color: var(--muted); font-family: var(--font-mono); }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 720px; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 1.75rem 0;
+  }
+  .faq-q {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .faq-a { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 7rem 4rem;
+  }
+  .cta-section .section-eyebrow { color: rgba(255,255,255,0.6); }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    color: white;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title em { font-style: italic; opacity: 0.8; }
+  .cta-sub { font-size: 1.1rem; color: rgba(255,255,255,0.8); margin-bottom: 3rem; }
+  .btn-white {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    padding: 1rem 2.5rem;
+    background: white;
+    color: var(--accent);
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-white:hover { opacity: 0.9; transform: translateY(-2px); }
+  .cta-note { margin-top: 1.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); font-family: var(--font-mono); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--paper); }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.7rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .cursor { display: inline-block; width: 2px; height: 0.85em; background: #e8a87c; vertical-align: middle; animation: blink 1s step-end infinite; }
+
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.25s; }
+  .fade-up:nth-child(3) { animation-delay: 0.4s; }
+  .fade-up:nth-child(4) { animation-delay: 0.55s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+    section { padding: 5rem 1.5rem; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 0.8rem; }
+    footer { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Claude<span>Works</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">服务</a></li>
+    <li><a href="#compare">对比</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">免费试用 →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow fade-up">AI 智能外包团队</div>
+    <h1 class="hero-title fade-up">雇一支<br><em>不下班</em>的<br>AI 团队</h1>
+    <p class="hero-desc fade-up">ClaudeWorks Studio 用 Claude AI 替代传统外包人力，为中小企业提供文案撰写、代码开发、数据分析、翻译润色——交付速度快 10 倍，成本降低 70%。</p>
+    <div class="hero-actions fade-up">
+      <a href="#contact" class="btn-primary">免费获取一份样稿 →</a>
+      <a href="#services" class="btn-secondary">了解服务 ↓</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up">
+    <div class="hero-card">
+      <div class="hero-card-label">// 实时任务流</div>
+      <div class="hero-card-output">
+        <div class="dim">09:14 任务接收</div>
+        <br>
+        <div><span class="highlight">文案 Claude</span> 正在生成...</div>
+        <div>「双十一促销邮件 · 3 版本</div>
+        <div>&nbsp;中英文各一，含 A/B 测试建议」</div>
+        <br>
+        <div class="dim">预计完成：&lt; 90 秒</div>
+        <div class="dim">人工报价：¥1,200 · 2 天</div>
+        <br>
+        <div>✓ 草稿已就绪 <span class="cursor"></span></div>
+      </div>
+      <span class="hero-card-tag">正在处理 · 实时</span>
+    </div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">7×</div>
+        <div class="hero-stat-label">快于传统外包</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">-70%</div>
+        <div class="hero-stat-label">节省人力成本</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24h</div>
+        <div class="hero-stat-label">全天候响应</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">94</div>
+        <div class="hero-stat-label">家在用的企业</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header">
+    <div class="section-eyebrow">工作方式</div>
+    <h2 class="section-title">三步开始，<em>当天交付</em></h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3 class="step-title">告诉我们你要什么</h3>
+      <p class="step-desc">通过表单、邮件或微信提交需求，说人话就行——不需要写 PRD，不需要懂技术。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3 class="step-title">AI 团队立即开工</h3>
+      <p class="step-desc">我们的 AI 员工接收任务，通常在 30 分钟至 2 小时内完成初稿，复杂项目最晚当天交付。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3 class="step-title">审核，满意再付款</h3>
+      <p class="step-desc">收到交付物后，你有 48 小时免费修改机会。不满意不收钱，第一次合作免费试用。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">服务项目</div>
+    <h2 class="section-title">四位 AI 员工，<em>各司其职</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">✍️</span>
+      <h3 class="service-title">文案 Claude</h3>
+      <p class="service-desc">社媒文案、营销邮件、产品描述、公关稿件、广告语。日均产出 50+ 篇，中英双语，保留你的品牌语气。</p>
+      <div class="service-tags">
+        <span class="service-tag">社媒</span>
+        <span class="service-tag">邮件营销</span>
+        <span class="service-tag">品牌文案</span>
+        <span class="service-tag">中英双语</span>
+      </div>
+      <div class="service-price">$299 / 月 <span>无限次提交</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💻</span>
+      <h3 class="service-title">工程 Claude</h3>
+      <p class="service-desc">写代码、Debug、Code Review、API 对接，覆盖 Python / JavaScript / SQL。响应时间 &lt; 2 分钟，像有个随叫随到的程序员。</p>
+      <div class="service-tags">
+        <span class="service-tag">Python</span>
+        <span class="service-tag">JavaScript</span>
+        <span class="service-tag">SQL</span>
+        <span class="service-tag">API 集成</span>
+      </div>
+      <div class="service-price">$499 / 月 <span>含 Code Review</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <h3 class="service-title">分析 Claude</h3>
+      <p class="service-desc">解读财务报表、用户数据、市场调研，输出可视化图表和可执行的建议报告。把数字变成决策。</p>
+      <div class="service-tags">
+        <span class="service-tag">财务分析</span>
+        <span class="service-tag">用户数据</span>
+        <span class="service-tag">竞品研究</span>
+        <span class="service-tag">可视化</span>
+      </div>
+      <div class="service-price">$399 / 月 <span>含图表交付</span></div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌐</span>
+      <h3 class="service-title">翻译 Claude</h3>
+      <p class="service-desc">中英日韩多语翻译 + 本地化润色，保留语气与品牌风格，比人工快 20 倍。合同、官网、产品说明全覆盖。</p>
+      <div class="service-tags">
+        <span class="service-tag">中英互译</span>
+        <span class="service-tag">日语</span>
+        <span class="service-tag">本地化</span>
+        <span class="service-tag">法律文件</span>
+      </div>
+      <div class="service-price">$199 / 月 <span>不限字数</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare" id="compare">
+  <div class="section-header">
+    <div class="section-eyebrow">横向对比</div>
+    <h2 class="section-title">为什么不选<em>传统外包</em></h2>
+  </div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>对比项目</th>
+        <th>传统人工外包</th>
+        <th>自己用 AI 工具</th>
+        <th class="col-us-head">ClaudeWorks Studio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>交付时间</td>
+        <td>2–5 天</td>
+        <td>取决于你的时间</td>
+        <td class="col-us">30 分钟–2 小时</td>
+      </tr>
+      <tr>
+        <td>月均成本</td>
+        <td>$2,000–$8,000</td>
+        <td>学习成本极高</td>
+        <td class="col-us">$199–$499</td>
+      </tr>
+      <tr>
+        <td>质量稳定性</td>
+        <td>因人而异</td>
+        <td>依赖个人 prompt 水平</td>
+        <td class="col-us">每次一致，有人把关</td>
+      </tr>
+      <tr>
+        <td>7×24 响应</td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="check">✓</span></td>
+        <td class="col-us"><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>无需学习成本</td>
+        <td><span class="check">✓</span></td>
+        <td><span class="cross">✗</span></td>
+        <td class="col-us"><span class="check">✓</span></td>
+      </tr>
+      <tr>
+        <td>不满意不收费</td>
+        <td><span class="cross">✗</span></td>
+        <td><span class="cross">✗</span></td>
+        <td class="col-us"><span class="check">✓</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div class="section-eyebrow">客户声音</div>
+    <h2 class="section-title">他们已经<em>在用了</em></h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <p class="testimonial-text">「每周的社媒内容以前要花我 3–4 小时，现在直接发需求，两杯咖啡的时间全搞定了。」</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">张</div>
+        <div>
+          <div class="testimonial-name">张晓璐</div>
+          <div class="testimonial-role">独立美妆品牌创始人</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-text">「我们出海需要大量本地化内容，以前一篇英文产品页要 $200+，现在订阅一个月能做几十篇，性价比没得说。」</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">陈</div>
+        <div>
+          <div class="testimonial-name">陈浩</div>
+          <div class="testimonial-role">跨境电商负责人</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-text">「数据分析报告一直是我们的痛点，找外包贵还慢。现在提交 Excel，隔天就有图表和结论，我老板以为我加班了。」</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">李</div>
+        <div>
+          <div class="testimonial-name">李明珠</div>
+          <div class="testimonial-role">市场经理，某 SaaS 公司</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header">
+    <div class="section-eyebrow">常见问题</div>
+    <h2 class="section-title">你可能想<em>问的</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">输出质量真的够用吗？</div>
+      <div class="faq-a">够用，且通常超出预期。我们在 Claude AI 输出的基础上做人工把关，确保符合你的品牌语气。所有订单提供 2 次免费修改，第一次合作不满意全额退款。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">我需要懂 AI 吗？</div>
+      <div class="faq-a">完全不需要。你只需要像跟普通供应商沟通一样，说清楚你要什么就行。「帮我写一封给大客户的跟进邮件，语气专业但不冷漠」——这样就够了。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">我的数据和内容安全吗？</div>
+      <div class="faq-a">我们不存储你的业务数据，所有任务处理后立即清除。如果你有保密需求，可签订 NDA。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">可以同时订阅多个服务吗？</div>
+      <div class="faq-a">可以，订阅 2 项以上享 9 折，订阅全套享 8 折。我们也可以根据你的需求定制组合方案。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">响应时间是多久？</div>
+      <div class="faq-a">简单任务（文案、翻译）30 分钟–2 小时内交付；中等复杂度（分析报告、代码功能）当天内交付；大型项目提前约定排期。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-eyebrow">现在开始</div>
+  <h2 class="cta-title">第一份样稿，<br><em>免费送你</em></h2>
+  <p class="cta-sub">提交一个真实需求，我们用 AI 做出来给你看。<br>满意再谈订阅，不满意不花一分钱。</p>
+  <a href="mailto:hello@claudeworks.studio" class="btn-white">提交免费需求 →</a>
+  <p class="cta-note">通常 2 小时内回复 · 无销售骚扰</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#">Claude<span>Works</span> Studio</a>
+  <div class="footer-links">
+    <a href="#services">服务</a>
+    <a href="#compare">对比</a>
+    <a href="#faq">FAQ</a>
+    <a href="mailto:hello@claudeworks.studio">联系我们</a>
+  </div>
+  <div class="footer-copy">© 2025 ClaudeWorks Studio</div>
+</footer>
+
+</body>
+</html>
